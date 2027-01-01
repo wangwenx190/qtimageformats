@@ -1,3 +1,3 @@
 TEMPLATE = subdirs
-SUBDIRS =
-qtConfig(system-zlib): SUBDIRS += mng tiff
+qtConfig(mng): SUBDIRS += mng
+qtConfig(tiff): SUBDIRS += tiff

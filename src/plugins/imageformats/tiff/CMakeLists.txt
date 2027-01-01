@@ -5,11 +5,8 @@
 ## QTiffPlugin Plugin:
 #####################################################################
 
-# Handle the conditional finding of either system zlib or qt zlib.
-if(NOT QT_FEATURE_system_zlib)
-    find_package(Qt6 COMPONENTS ZlibPrivate)
-elseif(NOT TARGET WrapZLIB::WrapZLIB)
-    qt_find_package(WrapZLIB PROVIDED_TARGETS WrapZLIB::WrapZLIB)
+if(NOT QT_FEATURE_system_tiff)
+    find_package(Qt6 REQUIRED COMPONENTS ZlibPrivate)
 endif()
 
 qt_internal_add_plugin(QTiffPlugin
@@ -34,6 +31,8 @@ qt_internal_extend_target(QTiffPlugin CONDITION QT_FEATURE_system_tiff
 )
 
 qt_internal_extend_target(QTiffPlugin CONDITION NOT QT_FEATURE_system_tiff
+    LIBRARIES
+        Qt::ZlibPrivate
     SOURCES
         ../../../3rdparty/libtiff/libtiff/tif_aux.c
         ../../../3rdparty/libtiff/libtiff/tif_close.c
@@ -117,14 +116,4 @@ qt_internal_extend_target(QTiffPlugin CONDITION WIN32 AND NOT QT_FEATURE_system_
 qt_internal_extend_target(QTiffPlugin CONDITION UNIX AND NOT QT_FEATURE_system_tiff
     SOURCES
         ../../../3rdparty/libtiff/libtiff/tif_unix.c
-)
-
-qt_internal_extend_target(QTiffPlugin CONDITION QT_FEATURE_system_zlib AND NOT QT_FEATURE_system_tiff
-    LIBRARIES
-        WrapZLIB::WrapZLIB
-)
-
-qt_internal_extend_target(QTiffPlugin CONDITION NOT QT_FEATURE_system_tiff AND NOT QT_FEATURE_system_zlib
-    LIBRARIES
-        Qt::ZlibPrivate
 )
